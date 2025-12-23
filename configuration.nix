@@ -4,6 +4,24 @@
 
 { config, pkgs, ... }:
 
+  let
+    mosim-shortcut = pkgs.makeDesktopItem {
+      name = "FRC-MoSimulator";
+      desktopName = "FRC MoSim";
+      exec = "steam-run /home/foxstronaut/Games/MoSimulatorV25.3.0-Linux/MoSimulatorV25.3.0-Linux/MoSimulatorV25.3.0.x86_64";
+      icon = "/home/foxstronaut/Games/MoSimulatorV25.3.0-Linux/MoSimulatorV25.3.0-Linux/MoSimulatorV25.3.0_Data/Resources/UnityPlayer.png";
+      categories = [ "Game" ];
+    };
+
+    nasa-shortcut = pkgs.makeDesktopItem {
+      name = "NASA-APOD";
+      desktopName = "APOD";
+      # Updated path to the Scripts folder
+      exec = "/bin/sh /home/foxstronaut/Scripts/NASA_APOD_BGRND.sh";
+      icon = "applications-graphics"; 
+      categories = [ "Utility" ];
+    };
+  in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -16,13 +34,8 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "OmeNix"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  networking.hostName = "OmeNix"; 
 
-  # Enable networking
   networking.networkmanager.enable = true;
 
   # Set your time zone.
@@ -54,7 +67,7 @@
   services.desktopManager.cosmic.enable = true;
   services.system76-scheduler.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # Define a user account.
   users.users.foxstronaut = {
     isNormalUser = true;
     description = "Elliott Weston Ball";
@@ -69,57 +82,31 @@
     ];
   };
 
-  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;  
 
   programs.steam = {
-  enable = true;
-  remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-  dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
+    enable = true;
+    remotePlay.openFirewall = true; 
+    dedicatedServer.openFirewall = true; 
   };
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
-  inetutils
-  mediawriter
-  protonvpn-gui
-  firefox
-  jq
-  libsecret
-  pkgs.localsend
-  pkgs.gearlever
-  git
-  swaybg
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  wget
+    mosim-shortcut
+    nasa-shortcut
+    steam-run
+    inetutils
+    mediawriter
+    protonvpn-gui
+    firefox
+    jq
+    libsecret
+    localsend
+    gearlever
+    git
+    swaybg
+    wget
   ];
 
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "25.11"; 
 
 }
